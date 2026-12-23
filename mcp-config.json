@@ -1,0 +1,351 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-04032",
+    "key": "st-05-or-probability-threshold-comparison-04032",
+    "kind": "trend",
+    "domain": "ST",
+    "sub_category": "ST-05",
+    "report_url": "https://www.supercalculator.top/insights/st-05-or-probability-threshold-comparison-04032"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_st_1183_or_probability_st_1183",
+      "name_source": "generated from id + slug",
+      "calculator_id": "ST-1183",
+      "slug": "or-probability--st-1183",
+      "site_url": "https://www.supercalculator.top/calc/or-probability--st-1183",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prob_a": {
+            "type": "number",
+            "description": "prob_a (empty)",
+            "default": 0.6
+          },
+          "prob_a_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "prob_b": {
+            "type": "number",
+            "description": "prob_b (empty)",
+            "default": 0.4
+          },
+          "prob_b_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "events_type": {
+            "type": "string",
+            "description": "events_type (-)",
+            "enum": [
+              "independent",
+              "dependent"
+            ],
+            "default": "independent"
+          },
+          "prob_intersection": {
+            "type": "number",
+            "description": "prob_intersection (empty)",
+            "default": 0.24
+          },
+          "prob_intersection_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          }
+        },
+        "required": [
+          "prob_a",
+          "prob_b",
+          "events_type",
+          "prob_intersection"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "prob_or": {
+            "type": "number",
+            "description": "prob_or (dimensionless)"
+          },
+          "prob_neither": {
+            "type": "number",
+            "description": "prob_neither (dimensionless)"
+          },
+          "prob_exactly_one": {
+            "type": "number",
+            "description": "prob_exactly_one (dimensionless)"
+          },
+          "prob_intersection_calc": {
+            "type": "number",
+            "description": "prob_intersection_calc (dimensionless)"
+          }
+        }
+      },
+      "source": "src/or-probability--st-1183.js"
+    },
+    {
+      "name": "calc_st_1890_e4_device_compliance_08_041_st_1890",
+      "name_source": "generated from id + slug",
+      "calculator_id": "ST-1890",
+      "slug": "e4-device_compliance-08-041--st-1890",
+      "site_url": "https://www.supercalculator.top/calc/e4-device_compliance-08-041--st-1890",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "number",
+            "description": "n (empty)",
+            "default": 40
+          },
+          "n_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "mean_x": {
+            "type": "number",
+            "description": "mean_x (mg/dL)",
+            "default": 100
+          },
+          "mean_x_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "sd_x": {
+            "type": "number",
+            "description": "sd_x (mg/dL)",
+            "default": 15
+          },
+          "sd_x_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "mean_y": {
+            "type": "number",
+            "description": "mean_y (mg/dL)",
+            "default": 102
+          },
+          "mean_y_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "sd_y": {
+            "type": "number",
+            "description": "sd_y (mg/dL)",
+            "default": 15.5
+          },
+          "sd_y_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "r": {
+            "type": "number",
+            "description": "r (empty)",
+            "default": 0.98
+          },
+          "r_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "bias": {
+            "type": "number",
+            "description": "bias (mg/dL)",
+            "default": 2
+          },
+          "bias_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "sd_diff": {
+            "type": "number",
+            "description": "sd_diff (mg/dL)",
+            "default": 3
+          },
+          "sd_diff_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "tea_percent": {
+            "type": "number",
+            "description": "tea_percent (%)",
+            "default": 10
+          },
+          "tea_percent_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          },
+          "max_abs_diff": {
+            "type": "number",
+            "description": "max_abs_diff (mg/dL)",
+            "default": 6
+          },
+          "max_abs_diff_unit": {
+            "type": "string",
+            "enum": [
+              "mg/dL",
+              "mmol/L",
+              "g/L"
+            ],
+            "default": "mg/dL"
+          },
+          "outlier_multiplier": {
+            "type": "number",
+            "description": "outlier_multiplier (empty)",
+            "default": 4
+          },
+          "outlier_multiplier_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          }
+        },
+        "required": [
+          "n",
+          "mean_x",
+          "sd_x",
+          "mean_y",
+          "sd_y",
+          "r",
+          "bias",
+          "sd_diff",
+          "tea_percent",
+          "max_abs_diff",
+          "outlier_multiplier"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "slope_b": {
+            "type": "number",
+            "description": "slope_b (1)"
+          },
+          "intercept_a": {
+            "type": "number",
+            "description": "intercept_a (mg/dL)"
+          },
+          "bias_mean_diff": {
+            "type": "number",
+            "description": "bias_mean_diff (mg/dL)"
+          },
+          "loa_upper": {
+            "type": "number",
+            "description": "loa_upper (mg/dL)"
+          },
+          "loa_lower": {
+            "type": "number",
+            "description": "loa_lower (mg/dL)"
+          },
+          "loa_width": {
+            "type": "number",
+            "description": "loa_width (mg/dL)"
+          },
+          "tea_abs": {
+            "type": "number",
+            "description": "tea_abs (mg/dL)"
+          },
+          "loa_margin_ratio": {
+            "type": "number",
+            "description": "loa_margin_ratio (1)"
+          },
+          "mean_abs_diff": {
+            "type": "number",
+            "description": "mean_abs_diff (mg/dL)"
+          },
+          "outlier_threshold": {
+            "type": "number",
+            "description": "outlier_threshold (mg/dL)"
+          },
+          "max_abs_diff_ratio": {
+            "type": "number",
+            "description": "max_abs_diff_ratio (1)"
+          },
+          "proportional_error_pct": {
+            "type": "number",
+            "description": "proportional_error_pct (%)"
+          }
+        }
+      },
+      "source": "src/e4-device_compliance-08-041--st-1890.js"
+    }
+  ]
+}

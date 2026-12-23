@@ -1,0 +1,21 @@
+{
+  "name": "0-33-to-1-58-the-383-gap-inside-one-or-probability-calculator-and-input-that",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0.33 to 1.58: the 383% gap inside one OR Probability Calculator — and the input that breaks the 1.0 ceiling — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Statistics & Probability",
+    "ST-05",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}

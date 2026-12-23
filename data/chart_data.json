@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-04032",
+  "article_key": "st-05-or-probability-threshold-comparison-04032",
+  "title_en": "0.33 to 1.58: the 383% gap inside one OR Probability Calculator — and the input that breaks the 1.0 ceiling",
+  "source_report": "https://www.supercalculator.top/insights/st-05-or-probability-threshold-comparison-04032",
+  "chart_type": "bar",
+  "unit": "dimensionless",
+  "labels": [
+    "safe 安全区",
+    "warning 临界区",
+    "critical 超限区",
+    "越界 BLOCK 边界"
+  ],
+  "values": [
+    0.32592,
+    0.624,
+    0.91875,
+    1.576
+  ],
+  "highlight_index": 3
+}

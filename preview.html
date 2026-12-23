@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0.33 to 1.58: the 383% gap inside one OR Probability Calculator — and the input that breaks the 1.0 ceiling — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Statistics &amp; Probability</span><span class="chip dark">ST-05</span><span class="chip dark">trend</span>
+<h1>0.33 to 1.58: the 383% gap inside one OR Probability Calculator — and the input that breaks the 1.0 ceiling</h1>
+<div class="sub">Four reproducible parameter sets keep the first three runs safe, then a dependent case pushes prob_or to 1.576 — a warning, not a usable probability.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (dimensionless)</h2><div class="card"><div class="bars">
+<div class="bar" style="height:29px"><span>0.32592</span></div>
+<div class="bar" style="height:55px"><span>0.624</span></div>
+<div class="bar" style="height:82px"><span>0.91875</span></div>
+<div class="bar hl" style="height:140px"><span>1.576</span></div>
+</div><div class="xlab">
+<div>safe 安全区</div>
+<div>warning 临界区</div>
+<div>critical 超限区</div>
+<div>越界 BLOCK 边界</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/st-05-or-probability-threshold-comparison-04032" target="_blank" rel="noopener">https://www.supercalculator.top/insights/st-05-or-probability-threshold-comparison-04032</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/or-probability--st-1183" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"or-probability--st-1183":{"id":"ST-1183","title":"OR Probability Calculator","url":"https://www.supercalculator.top/calc/or-probability--st-1183","inputs":[{"key":"prob_a","type":"number","def":0.6,"unit":"empty","units":["empty"],"min":0,"max":1,"step":0.01,"options":null},{"key":"prob_b","type":"number","def":0.4,"unit":"empty","units":["empty"],"min":0,"max":1,"step":0.01,"options":null},{"key":"events_type","type":"select","def":"independent","unit":"","units":[],"options":["independent","dependent"]},{"key":"prob_intersection","type":"number","def":0.24,"unit":"empty","units":["empty"],"min":0,"max":1,"step":0.001,"options":null}],"outputs":[{"key":"prob_or","unit":"dimensionless","primary":true},{"key":"prob_neither","unit":"dimensionless","primary":false},{"key":"prob_exactly_one","unit":"dimensionless","primary":false},{"key":"prob_intersection_calc","unit":"dimensionless","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Reference Case","inputs":{"prob_a":0.6,"prob_b":0.4,"events_type":"independent","prob_intersection":0.24},"units":{"prob_a":"empty","prob_b":"empty","prob_intersection":"empty"}},{"case_id":"case-02-high-load","name":"Boundary Critical Case","inputs":{"prob_a":0.85,"prob_b":0.8,"events_type":"independent","prob_intersection":0.68},"units":{"prob_a":"empty","prob_b":"empty","prob_intersection":"empty"}},{"case_id":"case-03-critical-alert","name":"Extreme Outlier / Alert Case","inputs":{"prob_a":0.5,"prob_b":0.5,"events_type":"dependent","prob_intersection":0.6},"units":{"prob_a":"empty","prob_b":"empty","prob_intersection":"empty"}},{"case_id":"case-04-imperial-units","name":"Mixed Units / Base Conversion","inputs":{"prob_a":0.7,"prob_b":0.5,"events_type":"dependent","prob_intersection":0.3},"units":{"prob_a":"empty","prob_b":"empty","prob_intersection":"empty"}},{"case_id":"case-05-precision-check","name":"Precision & Margin Check","inputs":{"prob_a":0.333,"prob_b":0.333,"events_type":"independent","prob_intersection":0.110889},"units":{"prob_a":"empty","prob_b":"empty","prob_intersection":"empty"}}]},"e4-device_compliance-08-041--st-1890":{"id":"ST-1890","title":"CLSI EP09 Method Comparison & Total Allowable Error Calculator","url":"https://www.supercalculator.top/calc/e4-device_compliance-08-041--st-1890","inputs":[{"key":"n","type":"number","def":40,"unit":"empty","units":["empty"],"min":2,"max":10000,"step":1,"options":null},{"key":"mean_x","type":"number","def":100,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":0,"max":100000,"step":0.1,"options":null},{"key":"sd_x","type":"number","def":15,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":0.0001,"max":100000,"step":0.01,"options":null},{"key":"mean_y","type":"number","def":102,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":0,"max":100000,"step":0.1,"options":null},{"key":"sd_y","type":"number","def":15.5,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":0.0001,"max":100000,"step":0.01,"options":null},{"key":"r","type":"number","def":0.98,"unit":"empty","units":["empty"],"min":-1,"max":1,"step":0.001,"options":null},{"key":"bias","type":"number","def":2,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":-100000,"max":100000,"step":0.01,"options":null},{"key":"sd_diff","type":"number","def":3,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":0.0001,"max":100000,"step":0.01,"options":null},{"key":"tea_percent","type":"number","def":10,"unit":"%","units":["%"],"min":0.1,"max":100,"step":0.1,"options":null},{"key":"max_abs_diff","type":"number","def":6,"unit":"mg/dL","units":["mg/dL","mmol/L","g/L"],"min":0,"max":100000,"step":0.01,"options":null},{"key":"outlier_multiplier","type":"number","def":4,"unit":"empty","units":["empty"],"min":1,"max":10,"step":0.1,"options":null}],"outputs":[{"key":"slope_b","unit":"1","primary":false},{"key":"intercept_a","unit":"mg/dL","primary":false},{"key":"bias_mean_diff","unit":"mg/dL","primary":false},{"key":"loa_upper","unit":"mg/dL","primary":false},{"key":"loa_lower","unit":"mg/dL","primary":false},{"key":"loa_width","unit":"mg/dL","primary":false},{"key":"tea_abs","unit":"mg/dL","primary":false},{"key":"loa_margin_ratio","unit":"1","primary":true},{"key":"mean_abs_diff","unit":"mg/dL","primary":false},{"key":"outlier_threshold","unit":"mg/dL","primary":false},{"key":"max_abs_diff_ratio","unit":"1","primary":false},{"key":"proportional_error_pct","unit":"%","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Reference Case","inputs":{"n":40,"mean_x":100,"sd_x":15,"mean_y":102,"sd_y":15.5,"r":0.98,"bias":2,"sd_diff":3,"tea_percent":10,"max_abs_diff":6,"outlier_multiplier":4},"units":{"n":"empty","mean_x":"mg/dL","sd_x":"mg/dL","mean_y":"mg/dL","sd_y":"mg/dL","r":"empty","bias":"mg/dL","sd_diff":"mg/dL","tea_percent":"%","max_abs_diff":"mg/dL","outlier_multiplier":"empty"}},{"case_id":"case-02-high-load","name":"Boundary Critical Case","inputs":{"n":40,"mean_x":100,"sd_x":15,"mean_y":103,"sd_y":15.6,"r":0.975,"bias":3,"sd_diff":3.5,"tea_percent":10,"max_abs_diff":10,"outlier_multiplier":4},"units":{"n":"empty","mean_x":"mg/dL","sd_x":"mg/dL","mean_y":"mg/dL","sd_y":"mg/dL","r":"empty","bias":"mg/dL","sd_diff":"mg/dL","tea_percent":"%","max_abs_diff":"mg/dL","outlier_multiplier":"empty"}},{"case_id":"case-03-critical-alert","name":"Extreme Outlier / Alert Case","inputs":{"n":40,"mean_x":100,"sd_x":15,"mean_y":105,"sd_y":16,"r":0.96,"bias":5,"sd_diff":4,"tea_percent":10,"max_abs_diff":20,"outlier_multiplier":4},"units":{"n":"empty","mean_x":"mg/dL","sd_x":"mg/dL","mean_y":"mg/dL","sd_y":"mg/dL","r":"empty","bias":"mg/dL","sd_diff":"mg/dL","tea_percent":"%","max_abs_diff":"mg/dL","outlier_multiplier":"empty"}},{"case_id":"case-04-imperial-units","name":"Mixed Units / Base Conversion","inputs":{"n":45,"mean_x":5.5,"sd_x":0.85,"mean_y":5.58,"sd_y":0.88,"r":0.985,"bias":0.08,"sd_diff":0.15,"tea_percent":10,"max_abs_diff":0.3,"outlier_multiplier":4},"units":{"n":"empty","mean_x":"mmol/L","sd_x":"mmol/L","mean_y":"mmol/L","sd_y":"mmol/L","r":"empty","bias":"mmol/L","sd_diff":"mmol/L","tea_percent":"%","max_abs_diff":"mmol/L","outlier_multiplier":"empty"}},{"case_id":"case-05-precision-check","name":"Precision & Margin Check","inputs":{"n":60,"mean_x":120,"sd_x":18,"mean_y":122,"sd_y":18.6,"r":0.985,"bias":2,"sd_diff":3.6,"tea_percent":10,"max_abs_diff":8,"outlier_multiplier":4},"units":{"n":"empty","mean_x":"mg/dL","sd_x":"mg/dL","mean_y":"mg/dL","sd_y":"mg/dL","r":"empty","bias":"mg/dL","sd_diff":"mg/dL","tea_percent":"%","max_abs_diff":"mg/dL","outlier_multiplier":"empty"}}]}};
+const CALCS = {};
+CALCS["or-probability--st-1183"] = (function () {
+function calculate(inputs, units) {
+  const probA = (inputs.prob_a !== undefined && inputs.prob_a !== null) ? Number(inputs.prob_a) : 0.6;
+  const probB = (inputs.prob_b !== undefined && inputs.prob_b !== null) ? Number(inputs.prob_b) : 0.4;
+  const eventType = (inputs.events_type !== undefined && inputs.events_type !== null) ? String(inputs.events_type) : 'independent';
+  const probIntersectionInput = (inputs.prob_intersection !== undefined && inputs.prob_intersection !== null) ? Number(inputs.prob_intersection) : 0.24;
+
+  const steps = [];
+  let status = 'safe';
+  let triggeredIdx = -1;
+
+  // Step 0: Validate basic probability bounds [0, 1]
+  if (probA < 0 || probA > 1 || probB < 0 || probB > 1) {
+    status = 'critical';
+    triggeredIdx = 2;
+  }
+
+  // Step 1: Determine P(A∩B)
+  let pIntersect;
+  if (eventType === 'independent') {
+    pIntersect = probA * probB;
+    steps.push({ step_no: 1, key: 'prob_intersection', formula: 'P(A∩B) = P(A) × P(B)', substituted: probA + ' × ' + probB, value: pIntersect, unit: 'dimensionless' });
+  } else {
+    pIntersect = probIntersectionInput;
+    steps.push({ step_no: 1, key: 'prob_intersection', formula: 'P(A∩B) = user input', substituted: String(probIntersectionInput), value: pIntersect, unit: 'dimensionless' });
+  }
+
+  // Validate intersection: must satisfy 0 <= P(A∩B) <= min(P(A), P(B))
+  const maxIntersect = Math.min(probA, probB);
+  if (pIntersect > maxIntersect + 1e-9 || pIntersect < -1e-9) {
+    status = 'critical';
+    triggeredIdx = 2;
+  }
+
+  // Step 2: Inclusion-Exclusion: P(A∪B) = P(A) + P(B) - P(A∩B)
+  const probOR = probA + probB - pIntersect;
+  steps.push({ step_no: 2, key: 'prob_or', formula: 'P(A∪B) = P(A) + P(B) - P(A∩B)', substituted: probA + ' + ' + probB + ' - ' + pIntersect, value: probOR, unit: 'dimensionless' });
+
+  // Step 3: P(neither A nor B) = 1 - P(A∪B)
+  const probNeither = 1 - probOR;
+  steps.push({ step_no: 3, key: 'prob_neither', formula: 'P(¬A ∧ ¬B) = 1 - P(A∪B)', substituted: '1 - ' + probOR, value: probNeither, unit: 'dimensionless' });
+
+  // Step 4: P(exactly one) = P(A∪B) - P(A∩B)
+  const probExactlyOne = probOR - pIntersect;
+  steps.push({ step_no: 4, key: 'prob_exactly_one', formula: 'P(exactly one) = P(A∪B) - P(A∩B)', substituted: probOR + ' - ' + pIntersect, value: probExactlyOne, unit: 'dimensionless' });
+
+  // Threshold evaluation
+  if (status === 'safe') {
+    if (probOR > 0.95 || probOR < 0.05) {
+      status = 'warning';
+      triggeredIdx = 1;
+    }
+  }
+
+  return {
+    outputs: {
+      prob_or: Math.round(probOR * 1e6) / 1e6,
+      prob_neither: Math.round(probNeither * 1e6) / 1e6,
+      prob_exactly_one: Math.round(probExactlyOne * 1e6) / 1e6,
+      prob_intersection_calc: Math.round(pIntersect * 1e6) / 1e6
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: triggeredIdx
+  };
+}
+return { calculate };
+})();
+
+CALCS["e4-device_compliance-08-041--st-1890"] = (function () {
+function calculate(inputs, units) {
+  const u = units || {};
+  const num = (v, d) => {
+    const n = typeof v === 'number' ? v : parseFloat(v);
+    return Number.isFinite(n) ? n : d;
+  };
+  const FACTORS = { 'mg/dL': 1.0, 'mmol/L': 18.0182, 'g/L': 0.01, '%': 1.0, 'empty': 1.0, '1': 1.0 };
+  const toSI = (key, val) => {
+    const unit = u[key];
+    const f = (unit && FACTORS[unit] !== undefined) ? FACTORS[unit] : 1.0;
+    return val * f;
+  };
+  const erf = (x) => {
+    const s = x < 0 ? -1 : 1;
+    const ax = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * ax);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+    return s * y;
+  };
+  const n = Math.max(2, Math.round(num(inputs.n, 40)));
+  const meanX = toSI('mean_x', num(inputs.mean_x, 100));
+  const sdX = Math.max(1e-9, toSI('sd_x', num(inputs.sd_x, 15)));
+  const meanY = toSI('mean_y', num(inputs.mean_y, 102));
+  const sdY = Math.max(1e-9, toSI('sd_y', num(inputs.sd_y, 15.5)));
+  let r = num(inputs.r, 0.98);
+  r = Math.min(1, Math.max(-1, r));
+  const bias = toSI('bias', num(inputs.bias, 2.0));
+  const sdDiff = Math.max(1e-9, toSI('sd_diff', num(inputs.sd_diff, 3.0)));
+  const teaPct = Math.max(0.01, num(inputs.tea_percent, 10));
+  const maxAbsDiff = Math.max(0, toSI('max_abs_diff', num(inputs.max_abs_diff, 6.0)));
+  const kOut = Math.max(1, num(inputs.outlier_multiplier, 4));
+  const slopeB = r * sdY / sdX;
+  const interceptA = meanY - slopeB * meanX;
+  const loaUpper = bias + 1.96 * sdDiff;
+  const loaLower = bias - 1.96 * sdDiff;
+  const loaWidth = 3.92 * sdDiff;
+  const teaAbs = teaPct / 100 * meanX;
+  const marginRatio = teaAbs > 0 ? Math.max(Math.abs(loaUpper), Math.abs(loaLower)) / teaAbs : 999;
+  const z = bias / sdDiff;
+  const phiZ = 0.5 * (1 + erf(z / Math.SQRT2));
+  const meanAbsDiff = sdDiff * Math.sqrt(2 / Math.PI) * Math.exp(-0.5 * z * z) + bias * (2 * phiZ - 1);
+  const outlierThreshold = kOut * Math.abs(meanAbsDiff);
+  const maxRatio = outlierThreshold > 0 ? maxAbsDiff / outlierThreshold : 999;
+  const propErrPct = (slopeB - 1) * 100;
+  let status = 'safe';
+  let idx = 0;
+  if (marginRatio > 1.0 || maxRatio > 1.5) { status = 'critical'; idx = 2; }
+  else if (marginRatio > 0.8 || maxRatio > 1.0) { status = 'warning'; idx = 1; }
+  const steps = [
+    { step_no: 1, key: 'unit_normalization', formula: 'x_SI = x * f_unit', substituted: 'n=' + n + '; mean_x=' + meanX.toFixed(4) + ' mg/dL; sd_x=' + sdX.toFixed(4) + ' mg/dL', value: meanX, unit: 'mg/dL' },
+    { step_no: 2, key: 'slope_b', formula: 'b = r * s_y / s_x', substituted: r.toFixed(4) + ' * ' + sdY.toFixed(4) + ' / ' + sdX.toFixed(4), value: slopeB, unit: '1' },
+    { step_no: 3, key: 'intercept_a', formula: 'a = y_bar - b * x_bar', substituted: meanY.toFixed(4) + ' - ' + slopeB.toFixed(4) + ' * ' + meanX.toFixed(4), value: interceptA, unit: 'mg/dL' },
+    { step_no: 4, key: 'loa_upper', formula: 'LoA_U = d_bar + 1.96 * s_d', substituted: bias.toFixed(4) + ' + 1.96 * ' + sdDiff.toFixed(4), value: loaUpper, unit: 'mg/dL' },
+    { step_no: 5, key: 'loa_lower', formula: 'LoA_L = d_bar - 1.96 * s_d', substituted: bias.toFixed(4) + ' - 1.96 * ' + sdDiff.toFixed(4), value: loaLower, unit: 'mg/dL' },
+    { step_no: 6, key: 'tea_abs', formula: 'TEa_abs = TEa% * x_bar / 100', substituted: teaPct.toFixed(2) + '% * ' + meanX.toFixed(4) + ' / 100', value: teaAbs, unit: 'mg/dL' },
+    { step_no: 7, key: 'loa_margin_ratio', formula: 'R = max(|LoA_U|,|LoA_L|) / TEa_abs', substituted: Math.max(Math.abs(loaUpper), Math.abs(loaLower)).toFixed(4) + ' / ' + teaAbs.toFixed(4), value: marginRatio, unit: '1' },
+    { step_no: 8, key: 'mean_abs_diff', formula: 'E|d| = s_d*sqrt(2/pi)*exp(-z^2/2) + d_bar*(2*Phi(z)-1)', substituted: 'z=' + z.toFixed(4) + '; Phi(z)=' + phiZ.toFixed(4), value: meanAbsDiff, unit: 'mg/dL' },
+    { step_no: 9, key: 'outlier_threshold', formula: 'T_out = k * E|d|', substituted: kOut.toFixed(2) + ' * ' + Math.abs(meanAbsDiff).toFixed(4), value: outlierThreshold, unit: 'mg/dL' },
+    { step_no: 10, key: 'max_abs_diff_ratio', formula: 'R_out = |d_max| / T_out', substituted: maxAbsDiff.toFixed(4) + ' / ' + outlierThreshold.toFixed(4), value: maxRatio, unit: '1' }
+  ];
+  return {
+    outputs: {
+      slope_b: slopeB,
+      intercept_a: interceptA,
+      bias_mean_diff: bias,
+      loa_upper: loaUpper,
+      loa_lower: loaLower,
+      loa_width: loaWidth,
+      tea_abs: teaAbs,
+      loa_margin_ratio: marginRatio,
+      mean_abs_diff: meanAbsDiff,
+      outlier_threshold: outlierThreshold,
+      max_abs_diff_ratio: maxRatio,
+      proportional_error_pct: propErrPct
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>
